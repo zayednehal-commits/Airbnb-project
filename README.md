@@ -5,4 +5,6 @@ AirBnB is a leading online marketplace that connects people looking to rent out 
 The csv file was taken from the following link:
 https://www.geeksforgeeks.org/data-analysis/data-analyst-projects/
 
-Everything else was done by me. This is a personal project.
+Everything else was done by me.
+
+**This is a personal project.**
