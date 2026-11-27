@@ -1,0 +1,10 @@
+1	Remove exact duplicate records
+2	Standardize column names
+3	Correct misspelled borough names
+4	Convert price and service fee to numeric
+5	Convert last review to datetime
+6	Correct invalid numerical values
+7	Handle missing values
+8	Convert count columns to nullable integers
+9	Validate the cleaned dataset
+10	Export airbnb_cleaned.csv
