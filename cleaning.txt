@@ -5,8 +5,12 @@
 5	Convert last review to datetime DONE
                     1)Fix invalid dates - some dates have years greater than 2026. DONE
 6	Correct invalid numerical values
-                    1) minimum_nights - 
-7	Handle missing values
-8	Convert count columns to nullable integers
+                    1) minimum_nights -> nights < 0 and nights > 0 DONE
+                    2) availability_365 -> days < 0 and days > 365 DONE
+7	Convert count columns to nullable integers
+                    1) Convert columns = ["number_of_reviews","calculated_host_listings_count",
+                                        "construction_year", "minimum_nights",
+                                        "availability_365"] to int64
+8	Handle missing values
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
