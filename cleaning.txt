@@ -1,10 +1,11 @@
-1	Remove exact duplicate records done
-2	Standardize column names done
-3	Correct misspelled borough names done
-4	Convert price and service fee to numeric done
-5	Convert last review to datetime
-                    Fix invalid dates - some dates have years greater than 2026. done
+1	Remove exact duplicate records DONE
+2	Standardize column names DONE
+3	Correct misspelled borough names DONE
+4	Convert price and service fee to numeric DONE
+5	Convert last review to datetime DONE
+                    1)Fix invalid dates - some dates have years greater than 2026. DONE
 6	Correct invalid numerical values
+                    1) minimum_nights - 
 7	Handle missing values
 8	Convert count columns to nullable integers
 9	Validate the cleaned dataset
