@@ -12,6 +12,7 @@
                                         "construction_year", "minimum_nights",
                                         "availability_365"] to int64 DONE
 8	Handle missing values
-                    1) Remove license column. 99.998040 % missing values. DONE
+                    1) Drop license column. 99.998040 % missing values. DONE
+                    2) Drop house_rules. 50% data missing. Doesn't help with analysis. DONE
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
