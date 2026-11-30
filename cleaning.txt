@@ -10,7 +10,8 @@
 7	Convert count columns to nullable integers
                     1) Convert columns = ["number_of_reviews","calculated_host_listings_count",
                                         "construction_year", "minimum_nights",
-                                        "availability_365"] to int64
+                                        "availability_365"] to int64 DONE
 8	Handle missing values
+                    1) Remove license column. 99.998040 % missing values. DONE
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
