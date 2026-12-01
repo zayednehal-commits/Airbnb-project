@@ -14,5 +14,6 @@
 8	Handle missing values
                     1) Drop license column. 99.998040 % missing values. DONE
                     2) Drop house_rules. 50% data missing. Doesn't help with analysis. DONE
+                    3) reviews_per_month.
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
