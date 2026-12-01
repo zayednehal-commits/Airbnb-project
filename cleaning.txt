@@ -15,5 +15,11 @@
                     1) Drop license column. 99.998040 % missing values. DONE
                     2) Drop house_rules. 50% data missing. Doesn't help with analysis. DONE
                     3) reviews_per_month.
+                            a)Missing Value Treatment: Replaced 15,673 missing monthly review rates with zero
+                                because their corresponding listings have zero total review DONE
+                    4) Country. Replace missing values with United States because this dataset
+                                is based on New York.
+                    5) Country_code. Replace missing values with US because this dataset is
+                                based on New York.
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
