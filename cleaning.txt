@@ -29,6 +29,14 @@
                     8) calculated_host_listings_count. Keep the 319 missing values. There is
                                 inconsistency with host_id.
                     9) host_identity_verified. Leave the missing values unchanged.
-                    10) 
+                    10) price and service_fee. For this dataset the following formula was found after
+                        careful consideration.
+                        service_fee = price * 20%
+                        a) Missing service_fee values were replaced using service_fee = price*20%
+                        b) Missing price values were repalced using price = service_fee / 0.20
+                        c) 34 columns have both missing price and service_fee.
+                    11) name. We cannot do anything with the missing names.
+                    12) construction_year. We cannot replace missing construction_year values with
+                        mean or median as these are not reliable for determiniing years.
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
