@@ -38,5 +38,7 @@
                     11) name. We cannot do anything with the missing names.
                     12) construction_year. We cannot replace missing construction_year values with
                         mean or median as these are not reliable for determiniing years.
+                    13) reviews_per_month. Leave the missing 183 values unchanged. 183 is a very low number and
+                        there are no meaningful ways to remove these missing values.
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
