@@ -46,5 +46,7 @@
                     16) neighbourhood. There are on 16 missing values. All of the affected listings contains
                         neighbourhood_group, lat and long. So no need to replace the missing values as
                         enough information is available for geographical analysis.
+                    17) lat and long. Both have only 8 missing values. There is no viable way to replace the 
+                        missing values. 
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
