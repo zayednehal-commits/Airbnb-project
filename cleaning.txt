@@ -21,9 +21,7 @@
                                 is based on New York.
                     5) Country_code. Replace missing values with US because this dataset is
                                 based on New York.
-                    6) host_name. Replace the missing host_names with 
-                                "Unknown". The host_id contains no missing
-                                values so this won't be an issue.
+                    6) host_name. No need to replace the 404 missing values.
                     7) review_rate_number. Retained 319 missing values. Will replace with mean
                                 or median during the visualization process.
                     8) calculated_host_listings_count. Keep the 319 missing values. There is
