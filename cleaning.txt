@@ -43,5 +43,8 @@
                     14) instant_bookable and cancellation_policy. No meaningful way to replace the missing values.
                     15) neighbourhood_group. Filled all the 29 missing values using .map(). Each neighbourhood is
                         associated with one neighbourhood_group.
+                    16) neighbourhood. There are on 16 missing values. All of the affected listings contains
+                        neighbourhood_group, lat and long. So no need to replace the missing values as
+                        enough information is available for geographical analysis.
 9	Validate the cleaned dataset
 10	Export airbnb_cleaned.csv
