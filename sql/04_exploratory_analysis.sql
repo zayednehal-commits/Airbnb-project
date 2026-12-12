@@ -31,3 +31,51 @@ SELECT room_type, COUNT(id) AS total_listings,
     GROUP BY room_type
     ORDER BY COUNT(id) DESC;
 
+-- Q5. What is the overall pricing structure of Airbnb listings in our dataset?
+SELECT MIN(price) AS minimum_price,
+	MAX(price) AS maximum_price,
+    ROUND(AVG(price),2) AS average_price,
+    ROUND(STDDEV_POP(price),2) AS standard_deviation,
+	(SELECT COUNT(price) FROM listings) AS valid_values,
+    (SELECT COUNT(*) FROM listings
+		WHERE price IS NULL) AS null_values
+	FROM listings;
+-- below is a simpler and optimized version of the same query
+SELECT MIN(price) AS minimum_price,
+       MAX(price) AS maximum_price,
+       ROUND(AVG(price), 2) AS average_price,
+       ROUND(STDDEV_POP(price), 2) AS standard_deviation,
+       COUNT(price) AS valid_values,
+       COUNT(*) - COUNT(price) AS null_values
+FROM listings;
+
+-- Q6. Which borough has the highest average Airbnb listing price?
+SELECT neighbourhood_group,
+	COUNT(id) AS total_listings,
+	MIN(price) AS minimum_price,
+	MAX(price) AS maximum_price,
+	ROUND(AVG(price), 2) AS average_price,
+	ROUND(STDDEV_POP(price), 2) AS standard_deviation
+FROM listings
+GROUP BY neighbourhood_group
+ORDER BY average_price DESC;
+-- some observations:
+	-- Every borough has the same min and max price
+    -- STD.dev is similar across all 5 boriughs
+
+-- Q7. Does the type of accommodation affect the average listing price?
+SELECT room_type,
+	COUNT(id) AS total_listings,
+	MIN(price) AS minimum_price,
+	MAX(price) AS maximum_price,
+	ROUND(AVG(price), 2) AS average_price,
+	ROUND(STDDEV_POP(price), 2) AS standard_deviation
+FROM listings
+GROUP BY room_type
+ORDER BY average_price DESC;
+-- Hotel rooms have the highest average listing price at $666.39.
+-- Pricing differences across the remaining room types are minimal,
+	-- suggesting that accommodation type may have limited association with pricing 
+		-- within this dataset.
+
+-- Q8. What is the average listing price for each room type within each borough?
