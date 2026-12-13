@@ -85,3 +85,23 @@ SELECT neighbourhood_group, room_type,
 FROM listings
 GROUP BY neighbourhood_group, room_type
 ORDER BY neighbourhood_group ASC, average_price DESC;
+
+-- Q9. How many Airbnb listings fall into each of the following price categories?
+SELECT COUNT(id) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+    WHERE price IS NOT NULL)) * 100,2) AS percentage,
+CASE
+	WHEN price < 200 THEN "Budget"
+    WHEN price < 400 THEN "Economy"
+    WHEN price < 600 THEN "Mid-range"
+    WHEN price < 800 THEN "Premium"
+    WHEN price >= 800 THEN "Luxury" -- or write ELSE Luxury
+    END AS price_category
+FROM listings
+WHERE price IS NOT NULL
+GROUP BY price_category;
+-- The result is correct as the sum of total_listing = 102024.
+	-- Also, the total percentage is 100.
+    
+-- Q10. Which 10 neighbourhoods have the highest average Airbnb listing prices,
+-- considering only neighbourhoods with at least 100 listings with non-NULL prices?
