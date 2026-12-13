@@ -79,3 +79,9 @@ ORDER BY average_price DESC;
 		-- within this dataset.
 
 -- Q8. What is the average listing price for each room type within each borough?
+SELECT neighbourhood_group, room_type,
+	COUNT(id) AS total_listings,
+    ROUND(AVG(price), 2) AS average_price
+FROM listings
+GROUP BY neighbourhood_group, room_type
+ORDER BY neighbourhood_group ASC, average_price DESC;
