@@ -105,3 +105,26 @@ GROUP BY price_category;
     
 -- Q10. Which 10 neighbourhoods have the highest average Airbnb listing prices,
 -- considering only neighbourhoods with at least 100 listings with non-NULL prices?
+SELECT neighbourhood_group,
+	neighbourhood, COUNT(*) AS total_listings,
+	ROUND(AVG(price),2) AS average_price
+FROM listings
+WHERE price IS NOT NULL
+	AND neighbourhood IS NOT NULL
+GROUP BY neighbourhood_group, neighbourhood
+HAVING total_listings >= 100
+ORDER BY average_price DESC
+LIMIT 10;
+-- All ten neighbourhoods have average prices above the overall dataset average of $625.30.
+
+-- Host Analysis
+-- Q11. Which hosts have more than one listing in our dataset, and how many listings
+-- does each of these hosts have?
+SELECT host_id,
+	COUNT(*) AS total_listings
+FROM listings
+GROUP BY host_id
+HAVING total_listings > 1
+ORDER BY total_listings DESC;
+
+-- Q12.How are listings distributed according to their reported calculated_host_listings_count?
