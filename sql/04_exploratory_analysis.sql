@@ -89,7 +89,7 @@ ORDER BY neighbourhood_group ASC, average_price DESC;
 -- Q9. How many Airbnb listings fall into each of the following price categories?
 SELECT COUNT(id) AS total_listings,
 	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
-    WHERE price IS NOT NULL)) * 100,2) AS percentage,
+		WHERE price IS NOT NULL)) * 100,2) AS percentage,
 CASE
 	WHEN price < 200 THEN "Budget"
     WHEN price < 400 THEN "Economy"
@@ -128,3 +128,20 @@ HAVING total_listings > 1
 ORDER BY total_listings DESC;
 
 -- Q12.How are listings distributed according to their reported calculated_host_listings_count?
+SELECT COUNT(*) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+		WHERE calculated_host_listings_count > 0)) * 100,2) AS percentage,
+CASE
+	WHEN calculated_host_listings_count = 1 THEN "Single-listing host"
+    WHEN calculated_host_listings_count BETWEEN 2 AND 5 THEN "Small-scale host"
+    WHEN calculated_host_listings_count BETWEEN 6 AND 10 THEN "Medium-scale host"
+    WHEN calculated_host_listings_count > 10 THEN "Large-scale host"
+END AS host_listing_category
+FROM listings
+WHERE calculated_host_listings_count > 0
+GROUP BY host_listing_category
+ORDER BY total_listings DESC;
+
+-- Q13. What percentage of Airbnb listings are associated with verified and 
+-- unconfirmed hosts, and how do their average listing prices and review ratings 
+-- compare?
