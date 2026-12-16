@@ -145,3 +145,35 @@ ORDER BY total_listings DESC;
 -- Q13. What percentage of Airbnb listings are associated with verified and 
 -- unconfirmed hosts, and how do their average listing prices and review ratings 
 -- compare?
+SELECT host_identity_verified,
+	ROUND((COUNT(*) / (SELECT COUNT(*) FROM listings
+		WHERE host_identity_verified IS NOT NULL))*100,2) AS percentage_listing,
+	COUNT(*) AS total_listings,
+    ROUND(AVG(price),2) AS average_price,
+    ROUND(AVG(review_rate_number),2) AS average_rating
+FROM listings
+WHERE host_identity_verified IS NOT NULL
+GROUP BY host_identity_verified
+ORDER BY total_listings DESC;
+
+-- Q14.Which borough has the highest percentage of listings associated with verified hosts?
+SELECT neighbourhood_group,
+	COUNT(*) AS total_listings,
+    SUM(CASE
+		WHEN host_identity_verified = 'verified' 
+			THEN 1 ELSE 0
+		END) AS verified_listings,
+	SUM(CASE
+		WHEN host_identity_verified = 'unconfirmed' 
+			THEN 1 ELSE 0
+		END) AS unconfirmed_listings,
+	ROUND((SUM(CASE
+		WHEN host_identity_verified = 'verified' 
+			THEN 1 ELSE 0
+		END) / COUNT(*))*100,2) AS verified_percentage
+FROM listings
+WHERE host_identity_verified IS NOT NULL
+GROUP BY neighbourhood_group
+ORDER BY verified_percentage DESC;
+
+-- Q15. What is the overall availability structure of Airbnb listings throughout the year?
