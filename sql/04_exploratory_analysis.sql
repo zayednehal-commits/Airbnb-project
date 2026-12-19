@@ -177,3 +177,122 @@ GROUP BY neighbourhood_group
 ORDER BY verified_percentage DESC;
 
 -- Q15. What is the overall availability structure of Airbnb listings throughout the year?
+SELECT
+	ROUND(MIN(availability_365),2) AS minimum_availability,
+    ROUND(MAX(availability_365),2) AS maximum_availability,
+    ROUND(AVG(availability_365),2) AS average_availability,
+    ROUND(STDDEV_POP(availability_365), 2) AS standard_deviation,
+    SUM(CASE
+		WHEN availability_365 BETWEEN 0 AND 365
+			THEN 1 ELSE 0
+		END) AS valid_values,
+    SUM(CASE
+		WHEN availability_365 NOT BETWEEN 0 AND 365
+			THEN 1 ELSE 0
+		END) AS invalid_values,
+	COUNT(*) - COUNT(availability_365) AS missing_values
+FROM listings;
+
+-- Q16. How are Airbnb listings distributed across different
+-- levels of annual availability?
+SELECT COUNT(*) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+      WHERE availability_365 BETWEEN 0 AND 365))*100,2) AS percentage,
+	ROUND(AVG(price),2) AS average_price,
+CASE
+	WHEN availability_365 = 0 THEN "Unavailable"
+    WHEN availability_365 BETWEEN 1 AND 90 THEN "Low availability"
+    WHEN availability_365 BETWEEN 91 AND 180 THEN "Moderate availability"
+    WHEN availability_365 BETWEEN 181 AND 270 THEN "High availability"
+    WHEN availability_365 BETWEEN 271 AND 365 THEN "Very High availability"
+END AS availability_category
+FROM listings
+WHERE availability_365 BETWEEN 0 AND 365
+GROUP BY availability_category
+ORDER BY total_listings DESC;
+
+-- Q17. How do listings that allow instant booking compare with listings
+-- that require host approval in terms of price, availability, 
+-- and customer ratings?
+SELECT 
+	COUNT(*) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+      WHERE instant_bookable = 0 OR
+			instant_bookable = 1))*100,2) AS percentage,
+	ROUND(AVG(price),2) AS average_price,
+    ROUND(AVG(availability_365),2) AS average_availability,
+    ROUND(AVG(review_rate_number),2) AS average_rating,
+    CASE
+		WHEN instant_bookable = 0 THEN "Host Approval Required"
+        WHEN instant_bookable = 1 THEN "Instant Bookable"
+	END AS booking_type
+FROM listings
+WHERE instant_bookable = 0 OR 
+		instant_bookable = 1
+GROUP BY booking_type
+ORDER BY total_listings DESC;
+
+-- Q18.How do different cancellation policies compare in terms of listing prices
+-- minimum stay requirements, annual availability, and customer ratings?
+SELECT cancellation_policy,
+	COUNT(*) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+      WHERE cancellation_policy IS NOT NULL))*100,2) AS percentage,
+	ROUND(AVG(price),2) AS average_price,
+    ROUND(AVG(minimum_nights),2) AS average_minimum_nights,
+    ROUND(AVG(availability_365),2) AS average_availability,
+    ROUND(AVG(review_rate_number),2) AS average_rating
+FROM listings
+WHERE cancellation_policy IS NOT NULL
+GROUP BY cancellation_policy
+ORDER BY total_listings DESC;
+
+-- Q19. What is the overall customer review and rating structure of Airbnb listings in our
+-- dataset
+SELECT
+	SUM(number_of_reviews) AS total_reviews,
+    MIN(number_of_reviews) AS minimum_reviews,
+    MAX(number_of_reviews) AS maximum_reviews,
+    ROUND(AVG(number_of_reviews),2) AS average_reviews,
+    ROUND(AVG(reviews_per_month),2) AS average_reviews_per_month,
+    ROUND(AVG(review_rate_number),2) AS average_rating,
+    SUM(
+		CASE WHEN number_of_reviews = 0 THEN 1 ELSE 0
+    END ) AS listings_without_reviews,
+    SUM(
+		CASE WHEN number_of_reviews > 0 THEN 1 ELSE 0
+    END ) AS listings_with_reviews,
+    SUM(
+		CASE WHEN number_of_reviews IS NULL THEN 1 ELSE 0
+    END ) AS missing_review_counts
+FROM listings;
+
+-- Q20.How are Airbnb listings distributed across different review ratings, and
+-- how do their average prices and customer engagement compare?
+SELECT review_rate_number,
+	COUNT(*) AS total_listings,
+	ROUND((COUNT(id) / (SELECT COUNT(*) FROM listings
+      WHERE review_rate_number IS NOT NULL))*100,2) AS percentage,
+	ROUND(AVG(price),2) AS average_price,
+    ROUND(AVG(number_of_reviews),2) AS average_reviews,
+    ROUND(AVG(reviews_per_month),2) AS average_reviews_per_month
+FROM listings
+WHERE review_rate_number IS NOT NULL
+GROUP BY review_rate_number
+ORDER BY review_rate_number DESC;
+
+-- Q21. Which 10 neighbourhoods have the highest average number of monthly reviews, 
+-- considering only neighbourhoods with at least 100 listings with valid monthly 
+-- review values?
+SELECT neighbourhood,
+	neighbourhood_group,
+    COUNT(*) AS total_listings,
+    SUM(number_of_reviews) AS total_reviews,
+    ROUND(AVG(reviews_per_month),2) AS average_reviews_per_month,
+    ROUND(AVG(review_rate_number),2) AS average_rating
+FROM listings
+WHERE reviews_per_month >= 0
+    AND neighbourhood IS NOT NULL
+GROUP BY neighbourhood, neighbourhood_group
+HAVING total_listings >= 100
+ORDER BY average_reviews_per_month DESC LIMIT 10;
