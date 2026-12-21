@@ -368,7 +368,7 @@ SELECT neighbourhood_group,
 FROM ranked_neighbourhood
 WHERE price_rank <= 3
 ORDER BY neighbourhood_group ASC, price_rank ASC;
--- Q25 with one CTE
+-- Q24 with one CTE
 WITH neighbourhood_prices AS (
 	SELECT neighbourhood_group,
 		neighbourhood,
@@ -393,5 +393,34 @@ FROM neighbourhood_prices
 WHERE price_rank <= 3
 ORDER BY neighbourhood_group ASC, price_rank ASC;
 
--- Q25. How consistent are the reported host listing counts with the actual number 
--- of listings associated with each host ID in our dataset?
+-- Q25. How consistent are the reported host listing counts with the actual 
+-- number of listings associated with each host ID in our dataset?
+WITH host_count AS (
+	SELECT id, host_id,
+		calculated_host_listings_count AS reported_count,
+        COUNT(*) OVER (
+			PARTITION BY host_id) AS actual_count
+	FROM listings
+),
+	host_count_status AS (
+    SELECT host_id,
+		reported_count,
+        actual_count,
+	CASE
+		WHEN reported_count = actual_count THEN "Matching Count"
+        WHEN reported_count > actual_count THEN "Reported Count Higher"
+        WHEN reported_count < actual_count THEN "Reported Count Lower"
+	END AS count_status
+    FROM host_count
+    WHERE reported_count > 0
+)
+SELECT count_status, 
+	COUNT(*) AS total_listings,
+    ROUND(COUNT(host_id) / (SELECT COUNT(*)
+		FROM host_count_status)*100,2) AS percentage
+FROM host_count_status
+GROUP BY count_status
+ORDER BY total_listings DESC;
+-- More than one-third of the eligible listing record have reported
+-- host listing counts that disagree with the observed counts in our
+-- dataset.
