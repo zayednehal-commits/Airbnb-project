@@ -299,3 +299,25 @@ ORDER BY average_reviews_per_month DESC LIMIT 10;
 
 -- Q22. Which neighbourhoods have an average listing price higher than the overall Airbnb 
 -- average price, considering only neighbourhoods with at least 100 listings with valid prices?
+WITH neighbourhood_prices AS (
+	SELECT 
+		neighbourhood_group,
+        neighbourhood,
+		COUNT(*) AS total_listings,
+        AVG(price) AS average_price
+    FROM listings
+    WHERE price IS NOT NULL AND 
+		neighbourhood IS NOT NULL
+    GROUP BY neighbourhood_group, neighbourhood
+    HAVING total_listings >= 100
+)
+SELECT neighbourhood_group, neighbourhood,
+	total_listings,
+	ROUND(average_price,2) AS average_price,
+	ROUND((SELECT AVG(price) AS average_price
+		FROM listings),2) AS overall_average_price,
+	ROUND((average_price - (SELECT ROUND(AVG(price),2) AS average_price
+		FROM listings)),2) AS price_difference
+FROM neighbourhood_prices
+WHERE average_price > (SELECT AVG(price) FROM listings)
+ORDER BY price_difference DESC LIMIT 10;
