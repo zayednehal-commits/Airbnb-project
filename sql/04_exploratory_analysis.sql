@@ -296,3 +296,6 @@ WHERE reviews_per_month >= 0
 GROUP BY neighbourhood, neighbourhood_group
 HAVING total_listings >= 100
 ORDER BY average_reviews_per_month DESC LIMIT 10;
+
+-- Q22. Which neighbourhoods have an average listing price higher than the overall Airbnb 
+-- average price, considering only neighbourhoods with at least 100 listings with valid prices?
