@@ -321,3 +321,77 @@ SELECT neighbourhood_group, neighbourhood,
 FROM neighbourhood_prices
 WHERE average_price > (SELECT AVG(price) FROM listings)
 ORDER BY price_difference DESC LIMIT 10;
+
+-- Q23.How does each Airbnb listing's price compare with the average listing price of its 
+-- respective borough?
+SELECT id, neighbourhood_group,
+	price,
+    ROUND(AVG(price) OVER (PARTITION BY 
+		neighbourhood_group
+        ),2) AS borough_average,
+	ROUND(price - AVG(price) OVER (PARTITION BY 
+		neighbourhood_group
+        ),2) AS price_difference
+FROM listings
+WHERE price IS NOT NULL
+ORDER BY price_difference DESC;
+
+-- Q24. Which three neighbourhoods have the highest average listing prices within each borough,
+-- considering only neighbourhoods with at least 100 listings with valid prices?
+WITH neighbourhood_prices AS (
+	SELECT neighbourhood_group,
+		neighbourhood,
+        COUNT(*) AS total_listings,
+        AVG(price) AS average_price
+	FROM listings
+    WHERE price IS NOT NULL
+		AND neighbourhood IS NOT NULL
+    GROUP BY neighbourhood_group, neighbourhood
+    HAVING total_listings >= 100
+),
+	ranked_neighbourhood AS (
+	SELECT neighbourhood_group,
+		neighbourhood,
+        total_listings,
+        average_price AS average_price,
+        DENSE_RANK() OVER(
+			PARTITION BY neighbourhood_group
+            ORDER BY average_price DESC
+        ) AS price_rank
+	FROM neighbourhood_prices
+)
+SELECT neighbourhood_group,
+	neighbourhood,
+    total_listings,
+    ROUND(average_price,2) AS average_price,
+    price_rank
+FROM ranked_neighbourhood
+WHERE price_rank <= 3
+ORDER BY neighbourhood_group ASC, price_rank ASC;
+-- Q25 with one CTE
+WITH neighbourhood_prices AS (
+	SELECT neighbourhood_group,
+		neighbourhood,
+        COUNT(*) AS total_listings,
+        AVG(price) AS average_price,
+		DENSE_RANK() OVER(
+			PARTITION BY neighbourhood_group
+            ORDER BY AVG(price) DESC
+        ) AS price_rank
+	FROM listings
+    WHERE price IS NOT NULL
+		AND neighbourhood IS NOT NULL
+    GROUP BY neighbourhood_group, neighbourhood
+    HAVING total_listings >= 100
+)
+SELECT neighbourhood_group,
+	neighbourhood,
+    total_listings,
+    ROUND(average_price,2) AS average_price,
+    price_rank
+FROM neighbourhood_prices
+WHERE price_rank <= 3
+ORDER BY neighbourhood_group ASC, price_rank ASC;
+
+-- Q25. How consistent are the reported host listing counts with the actual number 
+-- of listings associated with each host ID in our dataset?
